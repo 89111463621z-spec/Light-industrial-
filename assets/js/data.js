@@ -588,7 +588,7 @@
         address: "Санкт-Петербург, ул. Оптиков, 4 к3",
         mapQuery: "Санкт-Петербург, улица Оптиков, 4к3", coords: "30.247866,59.99499",
         lines: ["1 этаж, центральный вход в блок", "Выход во двор"],
-        chips: ["1 этаж", "Высота 4 м"],
+        chips: ["Аренда", "1 этаж, высота 4 м"],
         photos: [O + "f1s.jpg", O + "a1s.jpg", O + "f3s.jpg", O + "a2s.jpg", O + "b3s.jpg"],
         gallery: [O + "f1.jpg", O + "f2.jpg", O + "f3.jpg", O + "f4.jpg", O + "f5.jpg", O + "a1.jpg", O + "a2.jpg", O + "a3.jpg", O + "a4.jpg", O + "a5.jpg", O + "a6.jpg", O + "a7.jpg", O + "a8.jpg", O + "b1.jpg", O + "b3.jpg", O + "b4.jpg", O + "c1.jpg", O + "c2.jpg", O + "plan-840.jpg", O + "plan-240.jpg"],
         lead: "Помещения на 1 этаже: 240, 840 и 1 084 м². Высота потолков 4 м, центральный вход в блок и выход во двор.",
@@ -599,9 +599,9 @@
           ["Входы", "центральный вход в блок, выход во двор"]
         ],
         lots: [
-          { id: "opt-240", title: "Помещение 240 м²", building: "", floor: "1 этаж", area: 240, priceTotal: null, pricePerM: null, deal: [], status: "free", specs: [["Вход", "выход во двор"]], photos: [O + "b3.jpg", O + "plan-240.jpg", O + "b1.jpg", O + "b2.jpg", O + "b4.jpg", O + "b5.jpg", O + "b6.jpg", O + "c2.jpg", O + "c3.jpg"] },
-          { id: "opt-840", title: "Помещение 840 м²", building: "", floor: "1 этаж", area: 840, priceTotal: null, pricePerM: null, deal: [], status: "free", specs: [["Вход", "центральный вход в блок"]], photos: [O + "a1.jpg", O + "plan-840.jpg", O + "a2.jpg", O + "a9.jpg", O + "a7.jpg", O + "a8.jpg", O + "f1.jpg", O + "f2.jpg", O + "f5.jpg"] },
-          { id: "opt-1084", title: "Помещение 1 084 м²", building: "", floor: "1 этаж", area: 1084, priceTotal: null, pricePerM: null, deal: [], status: "free", specs: [["Вход", "центральный вход в блок и выход во двор"]], photos: [O + "a3.jpg", O + "plan-840.jpg", O + "a1.jpg", O + "a4.jpg", O + "a5.jpg", O + "a6.jpg", O + "f3.jpg", O + "f4.jpg", O + "c1.jpg", O + "c4.jpg"] }
+          { id: "opt-240", title: "Помещение 240 м²", building: "", floor: "1 этаж", area: 240, priceTotal: null, pricePerM: null, deal: ["rent"], status: "free", specs: [["Вход", "выход во двор"]], photos: [O + "b3.jpg", O + "plan-240.jpg", O + "b1.jpg", O + "b2.jpg", O + "b4.jpg", O + "b5.jpg", O + "b6.jpg", O + "c2.jpg", O + "c3.jpg"] },
+          { id: "opt-840", title: "Помещение 840 м²", building: "", floor: "1 этаж", area: 840, priceTotal: null, pricePerM: null, deal: ["rent"], status: "free", specs: [["Вход", "центральный вход в блок"]], photos: [O + "a1.jpg", O + "plan-840.jpg", O + "a2.jpg", O + "a9.jpg", O + "a7.jpg", O + "a8.jpg", O + "f1.jpg", O + "f2.jpg", O + "f5.jpg"] },
+          { id: "opt-1084", title: "Помещение 1 084 м²", building: "", floor: "1 этаж", area: 1084, priceTotal: null, pricePerM: null, deal: ["rent"], status: "free", specs: [["Вход", "центральный вход в блок и выход во двор"]], photos: [O + "a3.jpg", O + "plan-840.jpg", O + "a1.jpg", O + "a4.jpg", O + "a5.jpg", O + "a6.jpg", O + "f3.jpg", O + "f4.jpg", O + "c1.jpg", O + "c4.jpg"] }
         ]
       },
 
