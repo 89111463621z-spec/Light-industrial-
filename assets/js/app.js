@@ -71,7 +71,7 @@
     }).join("") + "</div>" + dots + "</div>";
   }
   function dealTags(deals, status) {
-    return '<span class="tag">' + deals.map(function (d) { return DEAL[d]; }).join(" · ") + "</span>" +
+    return (deals.length ? '<span class="tag">' + deals.map(function (d) { return DEAL[d]; }).join(" · ") + "</span>" : "") +
       (status === "reserved" ? '<span class="tag tag-warn">Бронь</span>' : "");
   }
   function priceLines(l) {
@@ -86,6 +86,7 @@
       else if (l.rentPerM) out.push('<div class="pl"><b>' + (l.rentFrom ? "от " : "") + fmt(l.rentPerM) + " ₽/м²</b><span>в месяц</span></div>");
       else out.push('<div class="pl"><b class="muted">Аренда: ставка по запросу</b></div>');
     }
+    if (!l.deal.length) out.push('<div class="pl"><b class="muted">Условия по запросу</b></div>');
     return out.join("");
   }
 
@@ -243,7 +244,7 @@
     var specs = [["Объект", o.name], ["Площадь", at(l.area, l.unit)]];
     if (l.building) specs.push(["Корпус", l.building]);
     if (l.floor) specs.push(["Этаж", l.floor]);
-    specs.push(["Сделка", l.deal.map(function (d) { return DEAL[d]; }).join(", ")]);
+    if (l.deal.length) specs.push(["Сделка", l.deal.map(function (d) { return DEAL[d]; }).join(", ")]);
     specs.push(["Статус", STATUS[l.status]]);
     specs = specs.concat(l.specs.filter(function (x) { return x[0] !== "Площадь"; }));
     var notes = [];

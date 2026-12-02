@@ -16,6 +16,7 @@
   var SH = "assets/img/obj-shaf/";
   var M2 = "assets/img/obj-mar/";
   var KR = "assets/img/obj-kir/";
+  var O = "assets/img/obj-opt/";
   var COMMON = [["Эффективная высота хранения", "8 м"], ["Нагрузка на пол", "5 т/м², на антресоли 0,4 т/м²"], ["Сетка колонн", "12 × 18 м"]];
   var litRenders = [L + "01.jpg", L + "02.jpg", L + "03.jpg"];
 
@@ -574,6 +575,32 @@
         lots: [
           { id: "kir-17n", title: "Помещение 17Н", building: "", floor: "1 этаж", area: 186.9, rentPerM: 1000, rentNote: "за м² в месяц с НДС; залог — 1 месяц", deal: ["rent"], status: "free", specs: [["Высота потолков", "5,2 м"], ["Вход", "отдельный, с улицы"]], photos: [KR + "01.jpg", KR + "plan-17n.jpg", KR + "02.jpg", KR + "05.jpg", KR + "06.jpg"] },
           { id: "kir-21n", title: "Помещение 21Н", building: "", floor: "1 этаж", area: 169.6, rentPerM: 1000, rentNote: "за м² в месяц с НДС; залог — 1 месяц", deal: ["rent"], status: "free", specs: [["Высота потолков", "5,2 м"], ["Вход", "отдельный, с улицы"]], photos: [KR + "03.jpg", KR + "plan-21n.jpg", KR + "04.jpg", KR + "07.jpg", KR + "08.jpg"] }
+        ]
+      },
+
+      {
+        id: "opt",
+        contact: "valeria",
+        type: "Помещение свободного назначения",
+        name: "Помещения на Оптиков",
+        short: "ул. Оптиков, 4к3",
+        address: "Санкт-Петербург, ул. Оптиков, 4 к3",
+        mapQuery: "Санкт-Петербург, улица Оптиков, 4к3", coords: "30.247866,59.99499",
+        lines: ["1 этаж, центральный вход в блок", "Выход во двор"],
+        chips: ["1 этаж", "Высота 4 м"],
+        photos: [O + "f1s.jpg", O + "a1s.jpg", O + "f3s.jpg", O + "a2s.jpg", O + "b3s.jpg"],
+        gallery: [O + "f1.jpg", O + "f2.jpg", O + "f3.jpg", O + "f4.jpg", O + "f5.jpg", O + "a1.jpg", O + "a2.jpg", O + "a3.jpg", O + "a4.jpg", O + "a5.jpg", O + "a6.jpg", O + "a7.jpg", O + "a8.jpg", O + "b1.jpg", O + "b3.jpg", O + "b4.jpg", O + "c1.jpg", O + "c2.jpg", O + "plan-840.jpg", O + "plan-240.jpg"],
+        lead: "Помещения на 1 этаже: 240, 840 и 1 084 м². Высота потолков 4 м, центральный вход в блок и выход во двор.",
+        facts: [["240–1 084 м²", "три варианта площади"], ["1 этаж", "центральный вход в блок"], ["4 м", "высота потолков по плану"], ["2 входа", "в блок и во двор"]],
+        specs: [
+          ["Этаж", "1"],
+          ["Высота потолков", "4,0 м (по плану этажа)"],
+          ["Входы", "центральный вход в блок, выход во двор"]
+        ],
+        lots: [
+          { id: "opt-240", title: "Помещение 240 м²", building: "", floor: "1 этаж", area: 240, priceTotal: null, pricePerM: null, deal: [], status: "free", specs: [["Вход", "выход во двор"]], photos: [O + "b3.jpg", O + "plan-240.jpg", O + "b1.jpg", O + "b2.jpg", O + "b4.jpg", O + "b5.jpg", O + "b6.jpg", O + "c2.jpg", O + "c3.jpg"] },
+          { id: "opt-840", title: "Помещение 840 м²", building: "", floor: "1 этаж", area: 840, priceTotal: null, pricePerM: null, deal: [], status: "free", specs: [["Вход", "центральный вход в блок"]], photos: [O + "a1.jpg", O + "plan-840.jpg", O + "a2.jpg", O + "a9.jpg", O + "a7.jpg", O + "a8.jpg", O + "f1.jpg", O + "f2.jpg", O + "f5.jpg"] },
+          { id: "opt-1084", title: "Помещение 1 084 м²", building: "", floor: "1 этаж", area: 1084, priceTotal: null, pricePerM: null, deal: [], status: "free", specs: [["Вход", "центральный вход в блок и выход во двор"]], photos: [O + "a3.jpg", O + "plan-840.jpg", O + "a1.jpg", O + "a4.jpg", O + "a5.jpg", O + "a6.jpg", O + "f3.jpg", O + "f4.jpg", O + "c1.jpg", O + "c4.jpg"] }
         ]
       },
 
