@@ -39,12 +39,17 @@
   }
 
   window.SITE = {
-    phone: "+7 (931) 263-85-88",
-    phoneHref: "tel:+79312638588",
+    phone: "+7 (931) 245-65-15",
+    phoneHref: "tel:+79312456515",
+    contacts: {
+      gulnara: { name: "Гульнара", phone: "+7 (931) 263-85-88", href: "tel:+79312638588" },
+      valeria: { name: "Валерия", phone: "+7 (967) 561-19-48", href: "tel:+79675611948" }
+    },
 
     objects: [
       {
         id: "lit",
+        contact: "gulnara",
         type: "Light Industrial",
         name: "Технопарк l618",
         short: "Литовская 16",
@@ -228,6 +233,7 @@
 
       {
         id: "kiev",
+        contact: "gulnara",
         type: "Light Industrial",
         name: "Индустриальный парк «Киевское-95»",
         short: "Киевское ш., 95",
@@ -287,6 +293,7 @@
 
       {
         id: "kiev-zu",
+        contact: "gulnara",
         type: "Земельный участок",
         name: "Участки «Киевское-95»",
         short: "Киевское ш., 95 — участки",
@@ -329,6 +336,7 @@
       },
       {
         id: "murm",
+        contact: "gulnara",
         type: "Производство и склад",
         name: "Склад, производство — Мурманское 250",
         short: "Мурманское ш., 250",
@@ -359,6 +367,7 @@
 
       {
         id: "vozr",
+        contact: "gulnara",
         type: "Имущественный комплекс",
         name: "Имущественный комплекс на Возрождения",
         short: "ул. Возрождения, 20 и 24",
@@ -390,6 +399,7 @@
 
       {
         id: "zaus",
+        contact: "gulnara",
         type: "Имущественный комплекс",
         name: "Имущественный комплекс на Заусадебной",
         short: "ул. Заусадебная, 31",
@@ -421,6 +431,7 @@
 
       {
         id: "koms",
+        contact: "gulnara",
         type: "Производство и склад",
         name: "Производство на ул. Комсомола",
         short: "ул. Комсомола, 1-3",
@@ -453,6 +464,7 @@
 
       {
         id: "shaf",
+        contact: "gulnara",
         type: "Имущественный комплекс",
         name: "Имущественный комплекс на Шафировском",
         short: "Шафировский пр., 6",
@@ -484,6 +496,7 @@
 
       {
         id: "mar",
+        contact: "gulnara",
         type: "Light Industrial",
         name: "ПРОМСТРАНСТВО в индустриальном парке «Марьино»",
         short: "ИП «Марьино»",
@@ -535,6 +548,7 @@
 
       {
         id: "kir",
+        contact: "gulnara",
         type: "Помещение свободного назначения",
         name: "Помещения на Кирочной",
         short: "Кирочная ул., 70",
@@ -565,6 +579,7 @@
 
       {
         id: "ind",
+        contact: "gulnara",
         type: "Light Industrial",
         name: "Qubis Industrial HUB",
         short: "Индустриальный пр., 84",

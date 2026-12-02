@@ -24,6 +24,8 @@
 
   function salePerM(l) { return l.pricePerM || (l.priceTotal ? l.priceTotal / l.area : null); }
   function saleTotal(l) { return l.priceTotal || (l.pricePerM ? l.pricePerM * l.area : null); }
+  function contactOf(o) { var c = S.contacts && S.contacts[o.contact]; return c || { name: "", phone: S.phone, href: S.phoneHref }; }
+  function contactBlock(o, label) { var c = contactOf(o); return '<div class="contact-person">' + (c.name ? '<span class="cp-label">' + label + "</span><b>" + esc(c.name) + "</b>" : "") + '<a class="btn btn-primary" href="' + c.href + '">' + c.phone + "</a></div>"; }
   function has(l, d) { return l.deal.indexOf(d) >= 0; }
 
   /* ---------- state ---------- */
@@ -211,7 +213,7 @@
       '<div class="aside-area num">' + (s.min === s.max ? "" : (sot(o) ? fa(s.min / 100) : fa(s.min)) + " — ") + atHtml(s.max, o.unit) + "</div>" +
       '<div class="aside-price num">' + (price.join("") || "<b>Цена по запросу</b>") + "</div>" +
       '<p class="muted">' + o.lots.length + " " + plural(o.lots.length, ["предложение", "предложения", "предложений"]) + "</p>" +
-      '<a class="btn btn-primary js-phone" href="' + S.phoneHref + '">' + S.phone + "</a>" +
+      contactBlock(o, "Контактное лицо по объекту") +
       '<button type="button" class="btn btn-ghost" data-lead>Оставить заявку</button>' +
       '<a class="btn btn-ghost" href="#obj-lots" data-scroll="obj-lots">' + (sot(o) ? "Смотреть участки" : "Смотреть помещения") + '</a>' +
       '</div><ul class="where">' + o.lines.map(function (x) { return "<li>" + PIN + esc(x) + "</li>"; }).join("") + "</ul></aside></div>" +
@@ -255,7 +257,7 @@
       (notes.length ? '<p class="small muted">' + esc(notes.join(" ")) + "</p>" : "") +
       '<dl class="spec-list">' + specs.map(function (s) { return "<div><dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("") + "</dl>" +
       '<p class="small muted">' + esc(o.address) + "</p>" +
-      '<a class="btn btn-primary" href="' + S.phoneHref + '">Позвонить: ' + S.phone + "</a>" +
+      contactBlock(o, "Контактное лицо по объекту") +
       '<button type="button" class="btn btn-ghost" data-lead>Оставить заявку</button>' +
       '<a class="btn btn-ghost" href="#obj-' + o.id + '">Все помещения объекта</a></div></div>';
     modal.hidden = false;

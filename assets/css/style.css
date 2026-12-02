@@ -369,3 +369,8 @@ main { padding-block: 18px 64px; outline: none; }
   .menu-btn { flex: 0 0 44px; }
 }
 @media (max-width: 380px) { .header .brand span { display: inline; font-size: 14px; } }
+
+.contact-person { display: grid; gap: 4px; }
+.cp-label { font-size: 12px; color: var(--muted); }
+.contact-person b { font-size: 16px; }
+.contact-person .btn { margin-top: 6px; }
