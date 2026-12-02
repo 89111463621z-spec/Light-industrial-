@@ -374,3 +374,11 @@ main { padding-block: 18px 64px; outline: none; }
 .cp-label { font-size: 12px; color: var(--muted); }
 .contact-person b { font-size: 16px; }
 .contact-person .btn { margin-top: 6px; }
+
+/* Card images: identical frame for every card, photo cropped to fill */
+.card-media { aspect-ratio: 4 / 3; min-height: 0; overflow: hidden; }
+.card-media .slider { position: absolute; inset: 0; }
+.card-media .track { height: 100%; }
+.card-media .track img { height: 100%; width: 100%; object-fit: cover; object-position: center; }
+.card-name { min-height: 2.3em; }
+.tags { flex-wrap: nowrap; overflow: hidden; } .tag { white-space: nowrap; }

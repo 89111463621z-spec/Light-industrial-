@@ -71,7 +71,7 @@
     }).join("") + "</div>" + dots + "</div>";
   }
   function dealTags(deals, status) {
-    return deals.map(function (d) { return '<span class="tag">' + DEAL[d] + "</span>"; }).join("") +
+    return '<span class="tag">' + deals.map(function (d) { return DEAL[d]; }).join(" · ") + "</span>" +
       (status === "reserved" ? '<span class="tag tag-warn">Бронь</span>' : "");
   }
   function priceLines(l) {
