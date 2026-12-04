@@ -12,9 +12,12 @@
   function fa(a) { return Number(a).toLocaleString("ru-RU", { maximumFractionDigits: 2 }).replace(/\u202f/g, "\u00a0"); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function num(v) { var n = parseFloat(String(v).replace(/\s/g, "").replace(",", ".")); return isNaN(n) ? null : n; }
-  function sot(x) { return x && x.unit === "sot"; }
-  function at(a, u) { return u === "sot" ? fa(a / 100) + "\u00a0сот" : fa(a) + "\u00a0м²"; }
-  function atHtml(a, u) { return u === "sot" ? fa(a / 100) + " <small>сот</small>" : fa(a) + " <small>м²</small>"; }
+  var UNITS = { sot: [100, "сот", "сотка"], ga: [10000, "га", "га"] };
+  function sot(x) { return !!(x && UNITS[x.unit]); }
+  function ud(u) { return UNITS[u] ? UNITS[u][0] : 1; }
+  function at(a, u) { return UNITS[u] ? fa(a / ud(u)) + "\u00a0" + UNITS[u][1] : fa(a) + "\u00a0м²"; }
+  function atHtml(a, u) { return UNITS[u] ? fa(a / ud(u)) + " <small>" + UNITS[u][1] + "</small>" : fa(a) + " <small>м²</small>"; }
+  function perU(l) { return l.pricePerSot ? [l.pricePerSot, "сотка"] : l.pricePerGa ? [l.pricePerGa, "га"] : null; }
   function plural(n, f) { var a = n % 10, b = n % 100; return f[(a === 1 && b !== 11) ? 0 : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 1 : 2]; }
   function $(id) { return document.getElementById(id); }
   var PIN = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.4 4.5 8.5 4.5 8.5s4.5-5.1 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2A1.7 1.7 0 1 1 8 4.3a1.7 1.7 0 0 1 0 3.4Z" fill="currentColor"/></svg>';
@@ -56,7 +59,7 @@
       r.min = Math.min(r.min, l.area); r.max = Math.max(r.max, l.area);
       l.deal.forEach(function (d) { r.deals[d] = 1; });
       if (has(l, "sale") && l.status === "free" && l.priceTotal) r.saleT = Math.min(r.saleT == null ? Infinity : r.saleT, l.priceTotal);
-      if (has(l, "sale") && l.status === "free") { if (l.pricePerSot) r.sot = Math.min(r.sot, l.pricePerSot); else if (l.pricePerM) r.sale = Math.min(r.sale, l.pricePerM); }
+      if (has(l, "sale") && l.status === "free") { if (perU(l)) { r.sot = Math.min(r.sot, perU(l)[0]); r.sotU = perU(l)[1]; } else if (l.pricePerM) r.sale = Math.min(r.sale, l.pricePerM); }
       if (has(l, "rent") && l.rentPerM) r.rent = Math.min(r.rent, l.rentPerM);
       if (has(l, "rent") && l.rentTotal) r.rentT = Math.min(r.rentT == null ? Infinity : r.rentT, l.rentTotal);
     });
@@ -77,7 +80,7 @@
   function priceLines(l) {
     var out = [];
     if (has(l, "sale")) {
-      if (l.priceTotal) out.push('<div class="pl"><b>' + fmt(l.priceTotal) + " ₽</b>" + (l.pricePerSot ? "<span>" + fmt(l.pricePerSot) + " ₽/сотка</span>" : l.pricePerM ? "<span>" + fmt(l.pricePerM) + " ₽/м²</span>" : "") + "</div>");
+      if (l.priceTotal) out.push('<div class="pl"><b>' + fmt(l.priceTotal) + " ₽</b>" + (perU(l) ? "<span>" + fmt(perU(l)[0]) + " ₽/" + perU(l)[1] + "</span>" : l.pricePerM ? "<span>" + fmt(l.pricePerM) + " ₽/м²</span>" : "") + "</div>");
       else if (l.pricePerM) out.push('<div class="pl"><b>' + fmt(l.pricePerM) + " ₽/м²</b>" + (l.vat ? "<span>" + esc(l.vat) + "</span>" : "") + "</div>");
       else out.push('<div class="pl"><b class="muted">' + (l.status === "reserved" ? "Забронирован" : "Продажа: цена по запросу") + "</b></div>");
     }
@@ -94,7 +97,7 @@
     var s = summary(lots);
     var price = [];
     if (s.sale < Infinity) price.push("от " + fmt(s.sale) + " ₽/м²");
-    if (s.sot < Infinity) price.push("от " + fmt(s.sot) + " ₽/сотка");
+    if (s.sot < Infinity) price.push("от " + fmt(s.sot) + " ₽/" + s.sotU);
     if (s.sale === Infinity && s.sot === Infinity && s.saleT) price.push((lots.length > 1 ? "от " : "") + fmt(s.saleT) + " ₽");
     if (s.rent < Infinity) price.push("аренда " + (lots.length > 1 ? "от " : "") + fmt(s.rent) + " ₽/м² в месяц");
     else if (s.rentT) price.push("аренда " + fmt(s.rentT) + " ₽ в месяц");
@@ -102,7 +105,7 @@
       '<div class="card-media">' + slider(o.photos, o.name) + '<div class="tags"><span class="tag tag-type">' + esc(o.type) + '</span>' + dealTags(Object.keys(s.deals)) + "</div></div>" +
       '<div class="card-body">' +
       '<h3 class="card-name"><a href="#obj-' + o.id + '">' + esc(o.name) + "</a></h3>" +
-      '<div class="card-area num">' + (s.min === s.max ? atHtml(s.min, o.unit) : (sot(o) ? fa(s.min / 100) + " — " + atHtml(s.max, o.unit) : fa(s.min) + " — " + atHtml(s.max))) + "</div>" +
+      '<div class="card-area num">' + (o.areaLabel ? esc(o.areaLabel) : s.min === s.max ? atHtml(s.min, o.unit) : (sot(o) ? fa(s.min / ud(o.unit)) + " — " + atHtml(s.max, o.unit) : fa(s.min) + " — " + atHtml(s.max))) + "</div>" +
       '<div class="card-price num">' + (price.length ? price.join("<br>") : '<span class="muted">Цена по запросу</span>') + "</div>" +
       '<div class="chips"><span>' + lots.length + " " + plural(lots.length, ["предложение", "предложения", "предложений"]) + "</span>" + o.chips.map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>" +
       '<ul class="where"><li>' + PIN + esc(o.address) + "</li>" + o.lines.slice(0, 2).map(function (x) { return "<li>" + PIN + esc(x) + "</li>"; }).join("") + "</ul>" +
@@ -193,7 +196,7 @@
     var s = summary(o.lots);
     var price = [];
     if (s.sale < Infinity) price.push("<b>от " + fmt(s.sale) + " ₽/м²</b><span>продажа</span>");
-    if (s.sot < Infinity) price.push("<b>от " + fmt(s.sot) + " ₽/сотка</b><span>продажа</span>");
+    if (s.sot < Infinity) price.push("<b>от " + fmt(s.sot) + " ₽/" + s.sotU + "</b><span>продажа</span>");
     if (s.sale === Infinity && s.sot === Infinity && s.saleT) price.push("<b>" + (o.lots.length > 1 ? "от " : "") + fmt(s.saleT) + " ₽</b><span>продажа</span>");
     if (s.rent < Infinity) price.push("<b>" + (o.lots.length > 1 ? "от " : "") + fmt(s.rent) + " ₽/м²</b><span>аренда в месяц</span>");
     else if (s.rentT) price.push("<b>" + fmt(s.rentT) + " ₽</b><span>аренда в месяц</span>");
@@ -202,7 +205,7 @@
       var r = has(l, "rent") ? (l.rentTotal ? fmt(l.rentTotal) + " ₽ в мес." : (l.rentFrom ? "от " : "") + (l.rentPerM ? fmt(l.rentPerM) + " ₽/м² в мес." : "по запросу")) : "";
       return '<tr data-lot="' + l.id + '" tabindex="0"' + (idx >= ROWS ? ' class="row-more" hidden' : '') + '><td><a href="#lot-' + l.id + '">' + esc(l.title) + "</a><small>" + esc([l.building, l.floor].filter(Boolean).join(", ")) + "</small></td>" +
         '<td class="num c-area">' + at(l.area, l.unit) + '</td><td class="num c-price">' + [p, r].filter(Boolean).join("<br>") + "</td>" +
-        '<td class="num c-det">' + (l.pricePerSot ? fmt(l.pricePerSot) + " ₽/сотка" : l.pricePerM && l.priceTotal ? fmt(l.pricePerM) + " ₽/м²" : (l.vat ? esc(l.vat) : (l.rentNote ? esc(l.rentNote) : ""))) + "</td>" +
+        '<td class="num c-det">' + (perU(l) ? fmt(perU(l)[0]) + " ₽/" + perU(l)[1] : l.pricePerM && l.priceTotal ? fmt(l.pricePerM) + " ₽/м²" : (l.vat ? esc(l.vat) : (l.rentNote ? esc(l.rentNote) : ""))) + "</td>" +
         '<td class="c-st"><span class="status st-' + l.status + '">' + STATUS[l.status] + "</span></td></tr>";
     }).join("");
     var thumbs = o.gallery.map(function (g, i) { return '<button type="button" data-src="' + g + '" aria-label="Фото ' + (i + 1) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + g + '" alt="" loading="lazy"></button>'; }).join("");
@@ -211,7 +214,7 @@
       '<div class="tags tags-static"><span class="tag tag-type">' + esc(o.type) + '</span>' + dealTags(Object.keys(s.deals)) + "</div></div>" +
       '<div class="obj-top"><div class="gallery"><div class="gallery-main"><img id="g-main" src="' + o.gallery[0] + '" alt="' + esc(o.name) + '"></div><div class="thumbs">' + thumbs + "</div></div>" +
       '<aside class="obj-aside"><div class="aside-card">' +
-      '<div class="aside-area num">' + (s.min === s.max ? "" : (sot(o) ? fa(s.min / 100) : fa(s.min)) + " — ") + atHtml(s.max, o.unit) + "</div>" +
+      '<div class="aside-area num">' + (o.areaLabel ? esc(o.areaLabel) : (s.min === s.max ? "" : (sot(o) ? fa(s.min / ud(o.unit)) : fa(s.min)) + " — ") + atHtml(s.max, o.unit)) + "</div>" +
       '<div class="aside-price num">' + (price.join("") || "<b>Цена по запросу</b>") + "</div>" +
       '<p class="muted">' + o.lots.length + " " + plural(o.lots.length, ["предложение", "предложения", "предложений"]) + "</p>" +
       contactBlock(o, "Контактное лицо по объекту") +
