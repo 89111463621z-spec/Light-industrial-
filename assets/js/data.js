@@ -562,7 +562,7 @@
         lines: ["Первая линия Кирочной улицы", "Метро «Площадь Александра Невского» и «Чернышевская»", "Уличная парковка"],
         chips: ["1 этаж, вход с улицы", "Прямая аренда"],
         photos: [KR + "a01s.jpg", KR + "a02s.jpg", KR + "a03s.jpg", KR + "a04s.jpg", KR + "a05s.jpg"],
-        gallery: [KR + "a01.jpg", KR + "a02.jpg", KR + "a03.jpg", KR + "a04.jpg", KR + "a05.jpg", KR + "a06.jpg", KR + "a07.jpg", KR + "a08.jpg", KR + "a09.jpg", KR + "a10.jpg", KR + "a11.jpg", KR + "a12.jpg", KR + "b01.jpg", KR + "b02.jpg", KR + "plan-17n.jpg", KR + "plan-21n.jpg"],
+        gallery: [KR + "a01.jpg", KR + "a02.jpg", KR + "a03.jpg", KR + "a04.jpg", KR + "a05.jpg", KR + "a06.jpg", KR + "a07.jpg", KR + "a08.jpg", KR + "a09.jpg", KR + "a10.jpg", KR + "a11.jpg", KR + "a12.jpg", KR + "b01.jpg", KR + "b02.jpg", KR + "b03.jpg", KR + "b04.jpg", KR + "b05.jpg", KR + "plan-17n.jpg", KR + "plan-21n.jpg"],
         lead: "Помещения свободного назначения на 1 этаже жилого дома, первая линия Кирочной улицы. Отдельный вход с улицы, высота потолков 5,2 м. Подойдут для офиса, торгового зала, шоурума, коворкинга, студии, образовательного центра, фитнес-клуба или сферы услуг.",
         facts: [["186,9 и 169,6 м²", "два помещения"], ["5,2 м", "высота потолков"], ["1 000 ₽/м²", "аренда в месяц, с НДС"], ["10 кВт", "с возможностью увеличения"]],
         specs: [
@@ -578,7 +578,7 @@
         ],
         lots: [
           { id: "kir-17n", title: "Помещение 17Н", building: "", floor: "1 этаж", area: 186.9, rentPerM: 1000, rentNote: "за м² в месяц с НДС; залог — 1 месяц", deal: ["rent"], status: "free", specs: [["Высота потолков", "5,2 м"], ["Вход", "отдельный, с улицы"]], photos: [KR + "a01.jpg", KR + "plan-17n.jpg", KR + "a02.jpg", KR + "a03.jpg", KR + "a04.jpg", KR + "a05.jpg", KR + "a06.jpg", KR + "a07.jpg", KR + "a08.jpg", KR + "a09.jpg", KR + "a10.jpg", KR + "a11.jpg", KR + "a12.jpg"] },
-          { id: "kir-21n", title: "Помещение 21Н", building: "", floor: "1 этаж", area: 169.6, rentPerM: 1000, rentNote: "за м² в месяц с НДС; залог — 1 месяц", deal: ["rent"], status: "free", specs: [["Высота потолков", "5,2 м"], ["Вход", "отдельный, с улицы"]], photos: [KR + "b01.jpg", KR + "plan-21n.jpg", KR + "b02.jpg"] }
+          { id: "kir-21n", title: "Помещение 21Н", building: "", floor: "1 этаж", area: 169.6, rentPerM: 1000, rentNote: "за м² в месяц с НДС; залог — 1 месяц", deal: ["rent"], status: "free", specs: [["Высота потолков", "5,2 м"], ["Вход", "отдельный, с улицы"]], photos: [KR + "b01.jpg", KR + "plan-21n.jpg", KR + "b02.jpg", KR + "b03.jpg", KR + "b04.jpg", KR + "b05.jpg"] }
         ]
       },
 
