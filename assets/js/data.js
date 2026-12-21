@@ -18,7 +18,6 @@
   var KR = "assets/img/obj-kir/";
   var O = "assets/img/obj-opt/";
   var I2 = "assets/img/obj-isp/";
-  var LM = "assets/img/obj-lom/";
   var PK = "assets/img/obj-pul/";
   var NK = "assets/img/obj-nk/";
   var PV = "assets/img/obj-pav/";
@@ -652,42 +651,6 @@
           { id: "isp-2", title: "Помещение 24 м²", building: "", floor: "2 этаж", area: 24, rentPerM: 1800, rentNote: "в месяц, НДС, эксплуатационные платежи и КУ включены; 43 200 ₽ в месяц", deal: ["rent"], status: "free",
             specs: [["Высота потолков", "3 м"], ["Окна", "большие витринные, на улицу и в БЦ"], ["Отделка", "свежий ремонт, износостойкая плитка"], ["Санузел", "на этаже"], ["Инженерия", "вентиляция и пожарная система"], ["Готовность", "готово к заезду"], ["Юридический адрес", "предоставляется"], ["Назначение", "офис, кабинет услуг, студия, шоурум"]],
             photos: [I2 + "s04.jpg", I2 + "plan-2.jpg", I2 + "s03.jpg", I2 + "s05.jpg", I2 + "s01.jpg", I2 + "s07.jpg", I2 + "s08.jpg", I2 + "s11.jpg", I2 + "s12.jpg"] }
-        ]
-      },
-
-      {
-        id: "lom",
-        contact: "gulnara",
-        type: "Земельный участок",
-        name: "Участки ИП «Ломоносовский»",
-        short: "ИП «Ломоносовский»",
-        address: "Ленинградская область, Ломоносовский р-н, Виллозское городское поселение, Киевское шоссе",
-        mapQuery: "Ленинградская область, Ломоносовский район, Виллозское городское поселение", coords: "30.203543,59.737795",
-        lines: ["Виллозское городское поселение, Ломоносовский район", "Киевское шоссе"],
-        chips: ["Собственность", "Greenfield"],
-        unit: "ga",
-        photos: [LM + "plans.jpg"],
-        gallery: [LM + "plan.jpg"],
-        lead: "Земельные участки в продажу в индустриальном парке «Ломоносовский»: от 1 до 47,1 га, в собственности, категория — земли промышленности.",
-        facts: [["81 га", "общая площадь"], ["1–47,1 га", "площади участков"], ["от 25 млн ₽", "за гектар"], ["Собственность", "правовой статус"]],
-        specs: [
-          ["Общая площадь", "81 га"],
-          ["Правовой статус", "собственность"],
-          ["Статус участка", "Greenfield"],
-          ["Категория земли", "земли промышленности"],
-          ["ВРИ по документу", "земли населённых пунктов"],
-          ["Цена", "от 25 000 000 до 50 000 000 ₽ за гектар"]
-        ],
-        lots: [
-          { id: "lom-1_0", title: "Участок 1,0 га", building: "", floor: "", unit: "ga", area: 10000, priceTotal: 25570000, pricePerGa: 25000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "1,0 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-2_0", title: "Участок 2,0 га", building: "", floor: "", unit: "ga", area: 20000, priceTotal: 51077500, pricePerGa: 25000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "2,0 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-2_9", title: "Участок 2,9 га", building: "", floor: "", unit: "ga", area: 29000, priceTotal: 145000000, pricePerGa: 50000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "2,9 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-4_1", title: "Участок 4,1 га", building: "", floor: "", unit: "ga", area: 41000, priceTotal: 101915000, pricePerGa: 25000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "4,1 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-4_2", title: "Участок 4,2 га", building: "", floor: "", unit: "ga", area: 42000, priceTotal: 126867000, pricePerGa: 30000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "4,2 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-12_9", title: "Участок 12,9 га", building: "", floor: "", unit: "ga", area: 129000, priceTotal: 387882000, pricePerGa: 30000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "12,9 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-17_2", title: "Участок 17,2 га", building: "", floor: "", unit: "ga", area: 172000, priceTotal: 514749000, pricePerGa: 30000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "17,2 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-29_9", title: "Участок 29,9 га", building: "", floor: "", unit: "ga", area: 299000, priceTotal: 897207000, pricePerGa: 30000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "29,9 га"]], photos: [LM + "plan.jpg"] },
-          { id: "lom-47_1", title: "Участок 47,1 га", building: "", floor: "", unit: "ga", area: 471000, priceTotal: 1413000000, pricePerGa: 30000000, pricePerM: null, deal: ["sale"], status: "free", specs: [["Площадь", "47,1 га"]], photos: [LM + "plan.jpg"] }
         ]
       },
 
