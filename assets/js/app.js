@@ -230,7 +230,7 @@
       "</div>" +
       (o.buy || o.invest ? '<div class="obj-cols">' +
         (o.buy ? '<section class="obj-sec"><h2>Как купить</h2><ul class="ticks">' + o.buy.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>" : "") +
-        (o.invest ? '<section class="obj-sec"><h2>Инвесторам</h2><div class="facts facts-2">' + o.invest.map(function (f) { return '<div class="fact"><b class="num">' + esc(f[0]) + "</b><span>" + esc(f[1]) + "</span></div>"; }).join("") + '</div><p class="muted small">Расчёты и прогнозы — по данным застройщика.</p></section>' : "") +
+        (o.invest ? '<section class="obj-sec"><h2>Инвесторам</h2><div class="facts facts-2">' + o.invest.map(function (f) { return '<div class="fact"><b class="num">' + esc(f[0]) + "</b><span>" + esc(f[1]) + "</span></div>"; }).join("") + '</div><p class="muted small">' + esc(o.investNote || "Расчёты и прогнозы — по данным застройщика.") + '</p></section>' : "") +
         "</div>" : "") +
       (o.residents ? '<section class="obj-sec"><h2>Резиденты</h2><p>' + esc(o.residents) + "</p></section>" : "") +
       '<section class="obj-sec"><h2>Расположение</h2>' + mapPanel([o]) + "</section>";
