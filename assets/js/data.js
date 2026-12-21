@@ -22,6 +22,8 @@
   var PK = "assets/img/obj-pul/";
   var NK = "assets/img/obj-nk/";
   var PV = "assets/img/obj-pav/";
+  var AL = "assets/img/obj-all/";
+  var SPEC_AL = [["Полезная высота", "8 м"], ["Нагрузка на пол", "5 т/м²"], ["Ворота", "автоматические, на нулевой отметке"], ["Электроснабжение", "150–300 кВт на блок"], ["Отопление", "своя газовая котельная"]];
   var COMMON = [["Эффективная высота хранения", "8 м"], ["Нагрузка на пол", "5 т/м², на антресоли 0,4 т/м²"], ["Сетка колонн", "12 × 18 м"]];
   var litRenders = [L + "01.jpg", L + "02.jpg", L + "03.jpg"];
 
@@ -801,6 +803,83 @@
           { id: "pav-808", title: "Особняк целиком", building: "", floor: "подвал, 1–3 этажи", area: 808.4, priceTotal: 360000000, pricePerM: null, deal: ["sale"], status: "free",
             specs: [["Арендатор", "действующий, договор на 10 лет"], ["Арендный поток", "29 102 400 ₽ за первый год"], ["Доходность", "8,1% в первый год, 10,2% в среднем"]],
             photos: [PV + "01.jpg", PV + "plan.jpg", PV + "02.jpg", PV + "03.jpg", PV + "04.jpg", PV + "06.jpg"] }
+        ]
+      },
+
+      {
+        id: "all",
+        contact: "valeria",
+        type: "Производство и склад",
+        name: "Индустриальный парк «Альянс»",
+        short: "Волхонское шоссе",
+        address: "Ленинградская обл., Ломоносовский р-н, Виллозское г. п., Волхонское шоссе (Офицерское Село)",
+        mapQuery: "Волхонское шоссе, Офицерское Село, Ломоносовский район", coords: "30.181124,59.790249",
+        lines: ["5 км до съезда на КАД", "10,3 км до м. «Московская», 12 км до м. «Проспект Ветеранов»", "Три автобусных маршрута от метро, возможна развозка сотрудников"],
+        chips: ["Готовые корпуса", "Заезд сразу"],
+        photos: [AL + "03s.jpg", AL + "01s.jpg", AL + "02s.jpg", AL + "04s.jpg", AL + "06s.jpg"],
+        gallery: [AL + "03.jpg", AL + "01.jpg", AL + "02.jpg", AL + "06.jpg", AL + "07.jpg", AL + "12.jpg", AL + "13.jpg", AL + "11.jpg", AL + "04.jpg", AL + "05.jpg", AL + "08.jpg", AL + "09.jpg", AL + "10.jpg", AL + "scheme.jpg", AL + "plan-k2.jpg", AL + "plan-k1.jpg", AL + "aerial.jpg"],
+        lead: "Современный индустриальный парк на Волхонском шоссе, на юге Петербурга, в 5 км от КАД. 8 готовых производственно-складских корпусов, в каждом 4 блока по 1 291–1 445 м²; соседние блоки можно объединить — до 5 800 м². Полезная высота 8 м, пол 5 т/м², ворота на нулевой отметке, своя газовая котельная в каждом блоке. Блоки продаются в собственность и сдаются в аренду от 900 ₽/м² в месяц с НДС.",
+        facts: [["168 610 м²", "территория парка"], ["8 корпусов", "32 блока от 1 291 м²"], ["8 м", "полезная высота"], ["5 т/м²", "нагрузка на пол"]],
+        specs: [
+          ["Территория", "168 610 м²"],
+          ["Корпуса", "8 готовых зданий: корпус 1 — 5 780 м² (4 блока по 1 445 м²), корпуса 2–8 — по 5 240 м² (блоки 1 291–1 320 м²)"],
+          ["Объединение блоков", "2, 3 или 4 соседних блока — до 5 800 м²"],
+          ["Назначение", "производство, склады, логистика, сборка и электроника, металлообработка, деревообработка, фулфилмент, сервис техники, IT"],
+          ["Полезная высота", "8 м"],
+          ["Нагрузка на пол", "от 5 т/м², возможно увеличение"],
+          ["Ворота", "автоматические, на нулевой отметке"],
+          ["Электроснабжение", "150–300 кВт на блок (от 1 кВт на 10 м² производственной площади), можно увеличить"],
+          ["Отопление", "своя газовая котельная в каждом блоке: +18 °C в цехе, +22 °C в офисе и бытовых помещениях"],
+          ["Вентиляция", "приточно-вытяжная, с рекуперацией тепла"],
+          ["Водоснабжение и канализация", "центральные"],
+          ["Пожарная безопасность", "автоматическая пожарная сигнализация, система оповещения и управления эвакуацией"],
+          ["В блоке", "офисная часть свободной планировки, санузлы, душевые и раздевалки для персонала, высокоскоростной интернет"],
+          ["Кран-балка", "возможна установка, грузоподъёмностью до 10 т"],
+          ["Территория парка", "круглосуточная охрана, СКУД, стоянка для грузового транспорта"],
+          ["Юридический адрес", "можно зарегистрировать"]
+        ],
+        buy: [
+          "Специальные условия при полной оплате собственными средствами",
+          "Промышленная ипотека — льготный кредит до 500 млн ₽ с господдержкой",
+          "Беспроцентная рассрочка",
+          "Аренда с последующим выкупом блока — условия индивидуально",
+          "Аренда: от 900 ₽/м² в месяц с НДС 22%, блок 1 450 м² — от 1,3 млн ₽ в месяц",
+          "В ставку входят эксплуатация территории, охрана 24/7, СКУД, уборка снега; электричество, газ и вода — по счётчикам",
+          "Аренда от 11 месяцев, обеспечительный платёж — 1 месяц, заезд сразу после подписания; часть блока не сдаётся"
+        ],
+        lots: [
+          { id: "all-1a", title: "Помещение A", building: "Корпус 1", floor: "1 этаж", area: 1445, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k1.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-1b", title: "Помещение B", building: "Корпус 1", floor: "1 этаж", area: 1445, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k1.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-1c", title: "Помещение C", building: "Корпус 1", floor: "1 этаж", area: 1445, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "reserved", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k1.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-1d", title: "Помещение D", building: "Корпус 1", floor: "1 этаж", area: 1445, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "reserved", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k1.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-2a", title: "Помещение A", building: "Корпус 2", floor: "1 этаж", area: 1311.75, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-2b", title: "Помещение B", building: "Корпус 2", floor: "1 этаж", area: 1316.4, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-2c", title: "Помещение C", building: "Корпус 2", floor: "1 этаж", area: 1291.48, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-2d", title: "Помещение D", building: "Корпус 2", floor: "1 этаж", area: 1320, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-3a", title: "Помещение A", building: "Корпус 3", floor: "1 этаж", area: 1311.75, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-3b", title: "Помещение B", building: "Корпус 3", floor: "1 этаж", area: 1316.4, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-3c", title: "Помещение C", building: "Корпус 3", floor: "1 этаж", area: 1291.48, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-3d", title: "Помещение D", building: "Корпус 3", floor: "1 этаж", area: 1320, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-4a", title: "Помещение A", building: "Корпус 4", floor: "1 этаж", area: 1311.75, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-4b", title: "Помещение B", building: "Корпус 4", floor: "1 этаж", area: 1316.4, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-4c", title: "Помещение C", building: "Корпус 4", floor: "1 этаж", area: 1291.48, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-4d", title: "Помещение D", building: "Корпус 4", floor: "1 этаж", area: 1320, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-5a", title: "Помещение A", building: "Корпус 5", floor: "1 этаж", area: 1311.75, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-5b", title: "Помещение B", building: "Корпус 5", floor: "1 этаж", area: 1316.4, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-5c", title: "Помещение C", building: "Корпус 5", floor: "1 этаж", area: 1291.48, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-5d", title: "Помещение D", building: "Корпус 5", floor: "1 этаж", area: 1320, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-6a", title: "Помещение A", building: "Корпус 6", floor: "1 этаж", area: 1311.75, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-6b", title: "Помещение B", building: "Корпус 6", floor: "1 этаж", area: 1316.4, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-6c", title: "Помещение C", building: "Корпус 6", floor: "1 этаж", area: 1291.48, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-6d", title: "Помещение D", building: "Корпус 6", floor: "1 этаж", area: 1320, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-7a", title: "Помещение A", building: "Корпус 7", floor: "1 этаж", area: 1311.75, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-7b", title: "Помещение B", building: "Корпус 7", floor: "1 этаж", area: 1316.4, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-7c", title: "Помещение C", building: "Корпус 7", floor: "1 этаж", area: 1291.48, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-7d", title: "Помещение D", building: "Корпус 7", floor: "1 этаж", area: 1320, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-8a", title: "Помещение A", building: "Корпус 8", floor: "1 этаж", area: 1311.75, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-8b", title: "Помещение B", building: "Корпус 8", floor: "1 этаж", area: 1316.4, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-8c", title: "Помещение C", building: "Корпус 8", floor: "1 этаж", area: 1291.48, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] },
+          { id: "all-8d", title: "Помещение D", building: "Корпус 8", floor: "1 этаж", area: 1320, priceTotal: null, pricePerM: null, rentPerM: 900, rentNote: "за м² в месяц с НДС 22%, ставка «от»", deal: ["sale", "rent"], status: "free", specs: SPEC_AL, photos: [AL + "03.jpg", AL + "plan-k2.jpg", AL + "04.jpg", AL + "02.jpg", AL + "scheme.jpg"] }
         ]
       },
 
